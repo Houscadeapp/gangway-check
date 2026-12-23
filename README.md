@@ -5,6 +5,8 @@ website where a seafarer pastes a job message, or types an agency's name, and se
 things before paying or sending papers: whether the agency is on the government's licence
 list, and which warning signs the message has.
 
+**Live site:** https://houscadeapp.github.io/gangway-check/
+
 It is also an open agentic website. Its assistant can run the same checks in a chat, and an
 assistant on any other site, such as a job board, can call them too.
 
@@ -57,7 +59,7 @@ and run `node tools/build-register.mjs <saved page> <date as YYYY-MM-DD>`.
 
 ## Call it from another agent site
 
-Use the site's address followed by `gangway_check` as the partner network. These lookups are
+Use `https://houscadeapp.github.io/gangway-check/gangway_check` as the partner network. These lookups are
 shared with every site and change nothing:
 
 | Lookup | What it gives |

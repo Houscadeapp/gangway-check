@@ -32,6 +32,7 @@ button:disabled { opacity: .5; cursor: default; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 
 .result { background: var(--panel); border-radius: 6px; padding: 26px; display: grid; gap: 16px; min-width: 0; overflow-wrap: anywhere; }
+.result { scroll-margin-top: 12px; }
 .result:focus { outline: none; }
 .result.empty { min-height: 220px; place-items: center; text-align: center; color: var(--muted); background: transparent; border: 1px dashed #93a7b0; }
 .verdict { display: flex; gap: 20px; align-items: center; }

@@ -56,10 +56,9 @@ class Page {
     document.querySelector("#check-form").addEventListener("submit", (event) => {
       event.preventDefault();
       this.check(this.box.value);
-      this.result.focus({ preventScroll: true });
-      this.result.scrollIntoView({ block: "nearest" });
+      this.goToResult();
     });
-    document.querySelector("#sample").addEventListener("click", () => this.check(SAMPLE));
+    document.querySelector("#sample").addEventListener("click", () => { this.check(SAMPLE); this.goToResult(); });
     document.querySelector("#clear").addEventListener("click", () => { this.clear(); this.box.focus(); });
     const form = document.querySelector("#complaint-form");
     form.addEventListener("submit", (event) => {
@@ -79,6 +78,13 @@ class Page {
   check(text) {
     const value = String(text ?? "");
     return value.trim() && Page.isLookup(value) ? this.lookUp(value) : this.checkMessage(value);
+  }
+
+  /** On a phone the answer is below the buttons, so bring its top into view. */
+  goToResult() {
+    this.result.focus({ preventScroll: true });
+    const { top } = this.result.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight * 0.6) this.result.scrollIntoView({ block: "start" });
   }
 
   lookUp(query) {
