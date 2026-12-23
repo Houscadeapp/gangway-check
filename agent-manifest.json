@@ -1,0 +1,65 @@
+{
+  "brand": "Gangway Check",
+  "networks": [
+    {
+      "name": "gangway_check",
+      "front_man": "gangway_desk",
+      "hocon": "./gangway_check.network.json",
+      "description": "Check a ship-crew agent's licence and a job message's warning signs before you pay or send papers.",
+      "tags": ["agentified-website", "seafarers", "recruitment", "licence-check", "consumer-protection", "india"],
+      "sample_queries": [
+        "Is RPSL-MUM-162077 a valid licence?",
+        "Check this message: Direct joining for AB, no interview. Processing fee Rs 50,000. Contact on WhatsApp.",
+        "What can an agent legally charge me?",
+        "I paid an agent 40,000 rupees and he stopped answering. Help me write a complaint.",
+        "Can you apply for a job for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no partner sites. Any site may call it."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gangway_check",
+    "front_man": "gangway_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1257a6" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gangway_check",
+        "front_man": "gangway_desk",
+        "aliases": ["gangway_check", "gangway_desk"],
+        "url": "gangway_check"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["find_agent", "check_message", "get_facts", "write_complaint"]
+  }
+}

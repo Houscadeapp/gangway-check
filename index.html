@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- form-action 'none': if the script fails to load, a pasted message can never be sent anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Gangway Check: is this ship-crew agent licensed?</title>
+  <meta name="description" content="For Indian seafarers. Paste a job message or type an agency's name, and see its licence status and any warning signs before you pay or send papers.">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28">Gangway Check</a>
+    <nav aria-label="On this page"><a href="#know">Your rights</a><a href="#report">Report an agent</a><a href="#assistant">Ask the assistant</a></nav>
+  </header>
+
+  <main>
+    <section class="check" aria-labelledby="check-heading">
+      <div class="ask">
+        <h1 id="check-heading">Check the agent before you pay or send papers</h1>
+        <p class="lead">For Indian seafarers. Paste the job message, or type an agency's name or licence number.</p>
+        <form id="check-form">
+          <label for="offer">Job message, agency name or licence number</label>
+          <textarea id="offer" rows="8" maxlength="6000" placeholder="Paste the WhatsApp message or email here"></textarea>
+          <div class="row">
+            <button type="submit">Check it</button>
+            <button type="button" id="sample" class="plain">Try a sample message</button>
+            <button type="button" id="clear" class="plain">Clear</button>
+          </div>
+        </form>
+        <p class="note" id="copy-note"></p>
+      </div>
+      <div id="result" class="result" aria-live="polite" tabindex="-1"></div>
+    </section>
+
+    <section id="know" aria-labelledby="know-heading">
+      <h2 id="know-heading">What every seafarer should know</h2>
+      <dl class="facts">
+        <div><dt>Who may recruit you</dt><dd id="fact-who"></dd></div>
+        <div><dt>What you pay</dt><dd id="fact-pay"></dd></div>
+        <div><dt>Who helps you</dt><dd id="fact-help"></dd></div>
+      </dl>
+      <p class="note">Sources: <span id="fact-sources"></span></p>
+    </section>
+
+    <section id="report" aria-labelledby="report-heading">
+      <h2 id="report-heading">Report an agent</h2>
+      <p>Fill in what you know. This writes a complaint for you to copy and send yourself. Nothing is sent from this page.</p>
+      <form id="complaint-form" class="complaint">
+        <div class="fields">
+          <label>Agency or person<input name="agency" maxlength="120" autocomplete="off"></label>
+          <label>Licence number they gave<input name="licence" maxlength="40" autocomplete="off"></label>
+          <label>Date<input name="date" maxlength="40" autocomplete="off"></label>
+          <label>Money you paid<input name="amountPaid" maxlength="60" autocomplete="off"></label>
+          <label>How they contacted you<input name="contact" maxlength="120" autocomplete="off"></label>
+          <label class="wide">What happened<textarea name="whatHappened" rows="4" maxlength="2000"></textarea></label>
+          <div class="row"><button type="submit">Write the complaint</button></div>
+          <p id="complaint-message" role="status"></p>
+        </div>
+        <div class="draft">
+          <label for="complaint-text">Your complaint</label>
+          <textarea id="complaint-text" rows="16" readonly placeholder="Your complaint appears here."></textarea>
+          <div class="row"><button type="button" id="copy-complaint" class="plain" disabled>Copy the text</button></div>
+          <p id="complaint-send" class="note"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the assistant</h2>
+      <p>It can look up an agency, check a message and help you write a complaint. It uses the same rules as the page above.</p>
+      <p class="assistant-note">Your messages and what the assistant reads here go to the AI provider you choose in the settings below. The checks above work without it, and send nothing.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. You can still use the page.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Gangway Check is independent. It is not run by the government. Always confirm on the <a id="official-link" href="https://dgma.gov.in/crew-division/list-of-valid-invalid-temporarily-suspended-rpsl">live official list</a>.</p>
+    <p>Made by Revoric Labs, which also makes CrewBerth, software for crewing agencies. No agency can pay to change a result.</p>
+  </footer>
+</body>
+</html>

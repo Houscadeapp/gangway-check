@@ -1,0 +1,13 @@
+{
+  "name": "gangway-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Check a ship-crew agent before you pay or send papers. An open agentic website.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build:network": "node \"$AGENTIC_WEB/skills/agentify-website/scripts/build_network.mjs\" gangway_check.hocon --manifest agent-manifest.json",
+    "serve": "node \"$AGENTIC_WEB/skills/agentify-website/scripts/serve_site.mjs\" . --port 8091"
+  }
+}
